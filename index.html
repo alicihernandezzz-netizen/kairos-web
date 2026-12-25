@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kairos · Enlaces</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Kairos Intelligence Agency, Pamplona: webs, asistentes de voz con IA y soportes NFC de reseñas de Google para pequeños negocios.">
+<meta name="description" content="Kairos Intelligence Agency, Pamplona: webs desde 160&nbsp;€ + IVA, soportes NFC de reseñas de Google y asistentes con IA para pequeños negocios.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Kairos · Enlaces">
-<meta property="og:description" content="Kairos Intelligence Agency, Pamplona: webs, asistentes de voz con IA y soportes NFC de reseñas de Google para pequeños negocios.">
+<meta property="og:description" content="Kairos Intelligence Agency, Pamplona: webs desde 160&nbsp;€ + IVA, soportes NFC de reseñas de Google y asistentes con IA para pequeños negocios.">
 <meta property="og:image" content="https://enlaces.kairosintelligenceai.com/img/portada.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -106,32 +106,81 @@ h1 { margin: 2px 0 0; font-weight: 800; font-size: 34px; line-height: 1; letter-
 .link.primary small { color: rgba(4,36,32,.8); }
 .link .arrow { color: var(--muted); font-size: 18px; }
 .link.primary .arrow { color: var(--on-accent); }
-.tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .04em; vertical-align: 2px; background: rgba(56,189,248,.14); color: var(--cyan); }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .04em; vertical-align: 2px; background: rgba(56,189,248,.14); color: var(--cyan); }
 
-.social { display: flex; justify-content: center; gap: 12px; }
-.social a {
-  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px;
-  border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500;
+.price { justify-self: start; margin-top: 4px; font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--accent); }
+.price i { font-style: normal; font-weight: 500; color: var(--muted); }
+.link .ico.photo { background: radial-gradient(circle at 50% 35%, #16323A, #0A1519 75%); overflow: hidden; }
+.link .ico.photo img { height: 38px; width: auto; display: block; }
+.link.primary .arrow { animation: nudge 2.4s ease-in-out infinite; }
+@keyframes nudge { 0%, 60%, 100% { transform: none; } 75% { transform: translateX(5px); } }
+
+/* Onda de voz del asistente */
+.wave { display: flex; align-items: center; justify-content: center; gap: 3px; height: 22px; }
+.wave i { width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform: scaleY(.3); animation: wave 1.3s ease-in-out infinite; }
+.wave i:nth-child(2) { animation-delay: .18s; } .wave i:nth-child(3) { animation-delay: .36s; }
+.wave i:nth-child(4) { animation-delay: .12s; } .wave i:nth-child(5) { animation-delay: .28s; }
+@keyframes wave { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(.95); } }
+
+/* Webs de ejemplo: tres móviles cuya pantalla se desplaza sola */
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.phone { display: grid; gap: 10px; justify-items: center; color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 600; border-radius: 22px; }
+.phone:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.screen {
+  width: 100%; aspect-ratio: 9 / 18; overflow: hidden; border-radius: 20px; background: var(--surface);
+  border: 4px solid #18242A; box-shadow: 0 0 0 1px var(--line), 0 18px 36px -12px rgba(0,0,0,.9);
+  container-type: size; transition: transform .25s ease, box-shadow .25s ease;
 }
-.social a:hover { border-color: var(--line-hover); }
-.social svg { width: 16px; height: 16px; }
+.phone:hover .screen { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--accent), 0 22px 40px -14px rgba(45,212,191,.35); }
+.screen img { display: block; width: 100%; height: auto; animation: scroll 16s ease-in-out infinite; }
+.phone:nth-child(2) .screen img { animation-delay: 1.2s; } .phone:nth-child(3) .screen img { animation-delay: 2.4s; }
+/* 100cqh es el alto de la pantalla del móvil: la captura para justo al llegar a su final */
+@keyframes scroll { 0%, 14% { transform: none; } 48%, 62% { transform: translateY(calc(-100% + 100cqh)); } 96%, 100% { transform: none; } }
+.note { margin: 0 4px; color: var(--muted); font-size: 13px; }
+
+/* Redes */
+.social { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.social a {
+  display: grid; justify-items: center; gap: 6px; padding: 12px 4px 10px; border-radius: 16px;
+  background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 12px; font-weight: 600;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.social a:hover { border-color: var(--line-hover); transform: translateY(-2px); }
+.social svg { width: 22px; height: 22px; color: var(--accent); }
+
+.side, .main { display: grid; gap: 26px; align-content: start; }
+.side > *, .main > * { animation: rise .6s cubic-bezier(.23,1,.32,1) both; }
+.side > :nth-child(2) { animation-delay: .08s; } .side > :nth-child(3) { animation-delay: .16s; }
+.main > :nth-child(1) { animation-delay: .24s; } .main > :nth-child(2) { animation-delay: .32s; } .main > :nth-child(3) { animation-delay: .4s; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 359px) { .social { gap: 6px; } .social a { font-size: 11px; padding-inline: 0; } }
+
+/* Ordenador: identidad fija a la izquierda, enlaces a la derecha */
+@media (min-width: 940px) {
+  .page { max-width: 1000px; grid-template-columns: 360px minmax(0, 1fr); gap: 40px 64px; padding-block: 64px 48px; }
+  .side { position: sticky; top: 64px; align-self: start; }
+  .phones { gap: 20px; }
+  footer { grid-column: 1 / -1; }
+}
 footer { text-align: center; color: var(--muted); font-size: 13px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .mark, .mark img, .mark::after { animation: none; }
+  *, *::before, *::after { animation: none !important; }
   .mark { box-shadow: 0 0 0 2px rgba(45,212,191,.55), 0 0 0 8px rgba(45,212,191,.10); }
-  .link { transition: none; } .link:hover { transform: none; }
+  .link, .screen, .social a { transition: none; } .link:hover, .phone:hover .screen, .social a:hover { transform: none; }
 }
 </style>
 </head>
 <body>
 
 <main class="page">
+  <div class="side">
   <section class="id">
     <div class="mark"><img src="img/isotipo-aguila.svg" alt="Kairos" width="75" height="65"></div>
     <h1>Kairos</h1>
     <p class="sub">Intelligence Agency</p>
-    <p class="promise">Ayudamos a pequeños negocios con <span class="grad">webs, reseñas en Google y asistentes de IA</span>.</p>
+    <p class="promise">Hacemos <span class="grad">webs, soportes NFC para reseñas y asistentes con IA</span> para pequeños negocios.</p>
     <span class="place"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Pamplona, Navarra</span>
   </section>
 
@@ -142,24 +191,71 @@ footer { text-align: center; color: var(--muted); font-size: 13px; }
     <span class="arrow" aria-hidden="true">→</span>
   </a>
 
+  <nav class="social" aria-label="Redes y contacto">
+    <a href="https://www.instagram.com/kairos.intelligencia/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+      Instagram
+    </a>
+    <a href="https://www.tiktok.com/@kairos.intelligen" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 3c.3 2.2 1.8 3.8 4 4v3a7.4 7.4 0 0 1-4-1.3V15a6 6 0 1 1-6-6v3.1a3 3 0 1 0 3 2.9V3z"/></svg>
+      TikTok
+    </a>
+    <a href="https://www.facebook.com/profile.php?id=61596117477043" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3A21 21 0 0 0 14.4 4.2c-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg>
+      Facebook
+    </a>
+    <a href="mailto:kairosintelligence04@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg>
+      Correo
+    </a>
+  </nav>
+  </div>
+
+  <div class="main">
+  <section class="group" aria-label="Webs de ejemplo">
+    <p class="label">Webs que puedes tocar</p>
+    <div class="phones">
+      <a class="phone" href="https://kairosintelligenceai.com/ejemplos/arbolapea/" target="_blank" rel="noopener">
+        <span class="screen"><img src="img/ejemplo-arbolapea.webp" alt="Web de ejemplo de un bar restaurante" width="300" height="1383"></span>
+        Restaurante
+      </a>
+      <a class="phone" href="https://kairosintelligenceai.com/ejemplos/aldaba/" target="_blank" rel="noopener">
+        <span class="screen"><img src="img/ejemplo-aldaba.webp" alt="Web de ejemplo de una empresa de reformas" width="300" height="1383"></span>
+        Reformas
+      </a>
+      <a class="phone" href="https://kairosintelligenceai.com/ejemplos/lauro/" target="_blank" rel="noopener">
+        <span class="screen"><img src="img/ejemplo-lauro.webp" alt="Web de ejemplo de una barbería" width="300" height="1383"></span>
+        Barbería
+      </a>
+    </div>
+    <p class="note">Son negocios inventados. Ábrelas y mira cómo quedaría la tuya.</p>
+  </section>
+
+  <!-- Los precios salen de kairosintelligenceai.com. Si cambian allí, cámbialos también aquí. -->
   <nav class="group" aria-label="Qué hacemos">
     <p class="label">Qué hacemos</p>
 
-    <a class="link" href="https://kairosintelligenceai.com/reserva-recuperada.html" target="_blank" rel="noopener">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/><path d="M15 3a6 6 0 0 1 6 6M15 7a2 2 0 0 1 2 2"/></svg></span>
-      <span class="txt"><b>Asistente de voz con IA <span class="tag">DEMO</span></b><small>Coge las llamadas y gestiona reservas cuando tú no puedes. Escucha una llamada de ejemplo.</small></span>
+    <a class="link" href="https://kairosintelligenceai.com/webs" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg></span>
+      <span class="txt"><b>Páginas web</b><small>Para que vean lo que haces y te escriban. Adaptada al móvil y con botón de WhatsApp.</small><span class="price">Desde 160&nbsp;€ <i>+ IVA, pago único</i></span></span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
 
     <a class="link" href="stands-nfc.html">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="11" height="18" rx="2"/><path d="M19 9a4 4 0 0 1 0 6M21.5 7a7 7 0 0 1 0 10"/></svg></span>
-      <span class="txt"><b>Soportes NFC de reseñas Google</b><small>Tus clientes acercan el móvil y se abre tu página de reseñas. Míralo funcionar.</small></span>
+      <span class="ico photo"><img src="img/soporte-recorte.webp" alt="" width="32" height="38"></span>
+      <span class="txt"><b>Soportes NFC de reseñas Google</b><small>Tus clientes acercan el móvil y se abre tu página de reseñas.</small><span class="price">25&nbsp;€ <i>o 45&nbsp;€ el pack de 2, IVA incluido</i></span></span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
 
-    <a class="link" href="https://kairosintelligenceai.com/webs.html" target="_blank" rel="noopener">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg></span>
-      <span class="txt"><b>Páginas web</b><small>Una web clara para que te encuentren y te contacten, con mantenimiento.</small></span>
+    <a class="link" href="https://wa.me/34641196065?text=Hola%2C%20me%20interesa%20un%20asistente%20de%20WhatsApp%20para%20mi%20negocio.%20Me%20dedico%20a%3A" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4.5 19.5l1.3-4.2A7.5 7.5 0 1 1 20 11.5z"/><path d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01" stroke-width="2.4"/></svg></span>
+      <span class="txt"><b>Asistente de WhatsApp</b><small>Contesta las preguntas de siempre y avisa a tu equipo cuando hace falta una persona.</small><span class="price">Desde 59&nbsp;€/mes <i>+ 149&nbsp;€ de instalación, más IVA</i></span></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="link" href="https://kairosintelligenceai.com/reserva-recuperada" target="_blank" rel="noopener">
+      <span class="ico"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
+      <span class="txt"><b>Asistente de voz <span class="tag">DEMO</span></b><small>Coge las llamadas de reserva cuando tú no puedes. Mira una llamada simulada.</small><span class="price">69&nbsp;€/mes <i>+ 149&nbsp;€ de alta, más IVA. Oferta para los 3 próximos clientes</i></span></span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
   </nav>
@@ -180,15 +276,6 @@ footer { text-align: center; color: var(--muted); font-size: 13px; }
     </a>
   </nav>
 
-  <div class="social">
-    <a href="https://www.instagram.com/kairos.intelligencia/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
-      Instagram
-    </a>
-    <a href="https://www.tiktok.com/@kairos.intelligen" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 3c.3 2.2 1.8 3.8 4 4v3a7.4 7.4 0 0 1-4-1.3V15a6 6 0 1 1-6-6v3.1a3 3 0 1 0 3 2.9V3z"/></svg>
-      TikTok
-    </a>
   </div>
 
   <footer>Kairos Intelligence Agency · Pamplona</footer>
