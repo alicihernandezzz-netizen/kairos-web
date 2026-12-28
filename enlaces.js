@@ -50,6 +50,15 @@ rail.addEventListener('scroll', () => elegir(centrado()), { passive: true });
 chips.forEach((c, i) => c.addEventListener('click', () => llevar(i)));
 // Tocar un móvil que está a un lado lo trae al centro; tocar el del centro abre la demo.
 slides.forEach((s, i) => s.addEventListener('click', (e) => { if (i !== actual) { e.preventDefault(); llevar(i); } }));
+// Cuando el vídeo del centro ya se mueve, se adelanta su demo y el vídeo siguiente: así abren al momento.
+slides.forEach((s, i) => s.querySelector('video').addEventListener('playing', () => {
+  const l = document.createElement('link');
+  l.rel = 'prefetch';
+  l.href = s.getAttribute('href');
+  document.head.append(l);
+  const sig = slides[i + 1]?.querySelector('video');
+  if (sig && sig.preload === 'none') sig.preload = 'auto';
+}, { once: true }));
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; reproducir(); }, { threshold: 0.1 }).observe(rail);
 elegir(0);
 tocado = true; // Desde aquí, el tipo de negocio elegido pasa también al formulario.
