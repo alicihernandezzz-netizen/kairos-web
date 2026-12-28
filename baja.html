@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Darme de baja · Kairos</title>
+<link rel="icon" type="image/svg+xml" href="img/isotipo-aguila.svg">
+<style>
+body { margin: 0; background: #000; color: #F4F8FA; font: 17px/1.6 "Montserrat", system-ui, sans-serif; }
+main { max-width: 440px; margin: 0 auto; padding: 64px 18px; text-align: center; }
+h1 { margin: 24px 0 8px; font-size: 26px; line-height: 1.2; } p { margin: 0 0 24px; color: #B9C8CF; } a { color: #2DD4BF; }
+button { width: 100%; padding: 16px; border: 0; border-radius: 14px; background: #2DD4BF; color: #04201C; font: inherit; font-weight: 700; cursor: pointer; }
+button:disabled { opacity: .6; } button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+<img src="img/isotipo-aguila.svg" alt="Kairos" width="84" height="84">
+<div id="aviso" role="status">
+<h1>¿Quieres dejar de recibir ofertas de Kairos?</h1>
+<p>Un toque y listo.</p>
+</div>
+<button id="baja" type="button">Sí, darme de baja</button>
+</main>
+<script>
+const DESTINO = 'https://script.google.com/macros/s/AKfycbzisQQVLZiEUhBsFwkkEbficZUEs53AqHOYKKBuvaccIaD6HEDo8lnQDNYplzdzhl58/exec';
+const clave = new URLSearchParams(location.search).get('c') || '';
+const boton = document.getElementById('baja');
+const aviso = document.getElementById('aviso');
+boton.addEventListener('click', async () => {
+  boton.disabled = true;
+  boton.textContent = 'Un momento…';
+  try {
+    const r = await fetch(DESTINO, { method: 'POST', body: new URLSearchParams({ baja: clave }), credentials: 'omit' });
+    if (!clave || !(await r.json()).ok) throw new Error('Baja no encontrada');
+    aviso.innerHTML = '<h1>Hecho</h1><p>No te mandaremos más ofertas.</p>';
+    boton.remove();
+  } catch {
+    aviso.innerHTML = '<h1>No hemos podido hacerlo desde aquí</h1><p>Escríbenos a <a href="mailto:kairosintelligence04@gmail.com?subject=Baja">kairosintelligence04@gmail.com</a> y te damos de baja nosotros.</p>';
+    boton.disabled = false;
+    boton.textContent = 'Probar otra vez';
+  }
+});
+</script>
+</body>
+</html>
