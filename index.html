@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kairos · Enlaces</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Kairos Intelligence Agency, Pamplona: webs, soportes NFC para reseñas de Google, WhatsApp con IA y tarjetas de sellos en el móvil para pequeños negocios.">
+<meta name="description" content="Kairos Intelligence Agency, Pamplona: mira demos de webs para tu negocio y pide gratis un boceto de la tuya.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Kairos · Enlaces">
-<meta property="og:description" content="Kairos Intelligence Agency, Pamplona: webs, soportes NFC para reseñas de Google, WhatsApp con IA y tarjetas de sellos en el móvil para pequeños negocios.">
+<meta property="og:description" content="Kairos Intelligence Agency, Pamplona: mira demos de webs para tu negocio y pide gratis un boceto de la tuya.">
 <meta property="og:image" content="https://enlaces.kairosintelligenceai.com/img/portada.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -114,31 +114,52 @@ h1 { margin: 2px 0 0; font-weight: 800; font-size: 34px; line-height: 1; letter-
 .link.primary .arrow { animation: nudge 2.4s ease-in-out infinite; }
 @keyframes nudge { 0%, 60%, 100% { transform: none; } 75% { transform: translateX(5px); } }
 
-/* Webs de ejemplo: tres móviles cuya pantalla se desplaza sola */
-.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.phone { display: grid; gap: 10px; justify-items: center; color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 600; border-radius: 22px; }
-.phone:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.screen {
-  width: 100%; aspect-ratio: 9 / 18; overflow: hidden; border-radius: 20px; background: var(--surface);
-  border: 4px solid #18242A; box-shadow: 0 0 0 1px var(--line), 0 18px 36px -12px rgba(0,0,0,.9);
-  container-type: size; transition: transform .25s ease, box-shadow .25s ease;
-}
-.phone:hover .screen { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--accent), 0 22px 40px -14px rgba(45,212,191,.35); }
-.screen img { display: block; width: 100%; height: auto; animation: scroll 16s ease-in-out infinite; }
-.phone:nth-child(2) .screen img { animation-delay: 1.2s; } .phone:nth-child(3) .screen img { animation-delay: 2.4s; }
-/* 100cqh es el alto de la pantalla del móvil: la captura para justo al llegar a su final */
-@keyframes scroll { 0%, 14% { transform: none; } 48%, 62% { transform: translateY(calc(-100% + 100cqh)); } 96%, 100% { transform: none; } }
-/* Web principal: vídeo corto y mudo del recorrido por Vanoluz */
-.feature { display: block; overflow: hidden; border-radius: 24px; color: var(--ink); text-decoration: none; background: var(--surface); border: 1px solid var(--line-hover); box-shadow: 0 24px 50px -20px rgba(45,212,191,.35); transition: border-color .2s ease, transform .2s ease; }
-.feature:hover { border-color: var(--accent); transform: translateY(-2px); }
-.feature:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.feature video { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 100%; background: #EFF0F4; }
-.feature .cap { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 14px; padding: 16px 18px; }
-.feature .cap b { display: block; font-size: 17px; line-height: 1.25; }
-.feature .cap small { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; line-height: 1.35; }
-.feature .go { padding: 11px 16px; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 700; white-space: nowrap; }
-.phones { margin-top: 6px; }
-.note { margin: 0 4px; color: var(--muted); font-size: 13px; }
+/* Demos: móviles que se deslizan; solo se mueve el que está en el centro */
+h2 { margin: 6px 4px 0; font-size: 22px; line-height: 1.15; font-weight: 800; letter-spacing: -.01em; }
+.promise { font-size: 21px; line-height: 1.25; font-weight: 600; color: var(--ink); max-width: 22ch; }
+.promise .grad { font-weight: 800; }
+.draw { display: block; margin-top: -10px; padding: 12px 16px; border-radius: 14px; border: 1px dashed var(--line-hover); color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.35; text-align: center; }
+.draw b { color: var(--accent); }
+.chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.chip { min-height: 44px; padding: 0 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 600 13.5px var(--font); cursor: pointer; transition: background .2s ease, color .2s ease; }
+.chip:hover { border-color: var(--line-hover); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.rail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -16px; padding: 10px calc(50% - 124px) 14px; }
+.rail::-webkit-scrollbar { display: none; }
+.slide { position: relative; flex: 0 0 248px; scroll-snap-align: center; color: var(--ink); text-decoration: none; text-align: center; opacity: .5; transform: scale(.93); transition: opacity .3s ease, transform .3s ease; }
+.slide.on { opacity: 1; transform: none; }
+.slide video { display: block; width: 100%; height: auto; aspect-ratio: 488 / 974; object-fit: cover; border-radius: 30px; border: 6px solid #18242A; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 24px 50px -18px rgba(45,212,191,.35); }
+.slide b { display: block; margin-top: 12px; font-size: 16px; }
+.slide small { color: var(--muted); font-size: 13.5px; }
+.tap { position: absolute; right: 16px; top: 18px; padding: 5px 11px; border-radius: 99px; background: rgba(0,0,0,.72); font-size: 12px; font-weight: 700; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+.slide.on .tap { opacity: 1; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn { display: grid; place-items: center; min-height: 50px; padding: 10px 14px; border: 1px solid var(--accent); border-radius: 14px; background: var(--accent); color: var(--on-accent); font: 700 15px/1.2 var(--font); text-align: center; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--accent-hover); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.ghost:hover { background: rgba(45,212,191,.1); }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.note { margin: 0 4px; color: var(--muted); font-size: 13px; text-align: center; }
+
+/* Formulario */
+.offer { scroll-margin-top: 16px; padding: 22px 18px; border-radius: 24px; border: 1px solid var(--line-hover); background: radial-gradient(120% 60% at 50% 0, rgba(45,212,191,.16), transparent 70%), var(--surface); }
+.offer h2 { margin: 0; font-size: 26px; }
+.offer h3 { margin: 0; font-size: 22px; color: var(--accent); }
+.offer > p, .done p { margin: 6px 0 14px; color: var(--muted); }
+.offer form { display: grid; gap: 6px; }
+.offer form[hidden], .hp { display: none; }
+.offer label { margin-top: 8px; font-size: 14px; font-weight: 600; }
+.offer input:not([type=checkbox]), .offer select { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #35505a; background: #050A0D; color: var(--ink); font: 500 16px var(--font); }
+.offer [aria-invalid="true"] { border-color: #FB7185 !important; }
+.offer .check { display: grid; grid-template-columns: 24px minmax(0,1fr); gap: 12px; margin-top: 12px; font-size: 14px; font-weight: 500; line-height: 1.4; cursor: pointer; }
+.check input { width: 24px; height: 24px; margin: 0; accent-color: var(--accent); }
+.offer .btn { margin-top: 16px; }
+.offer a:not(.btn), footer a { color: var(--accent); }
+.status { margin: 6px 0 0; font-size: 14px; color: #FDA4AF; } .status:empty { display: none; }
+.legal { margin: 8px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.btn:focus-visible, .chip:focus-visible, .slide:focus-visible, .draw:focus-visible, .rail:focus-visible, .offer :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
 
 /* Redes */
 .social { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
@@ -162,7 +183,7 @@ h1 { margin: 2px 0 0; font-weight: 800; font-size: 34px; line-height: 1; letter-
 @media (min-width: 940px) {
   .page { max-width: 1000px; grid-template-columns: 360px minmax(0, 1fr); gap: 40px 64px; padding-block: 64px 48px; }
   .side { position: sticky; top: 64px; align-self: start; }
-  .phones { gap: 20px; }
+  .rail { margin-inline: 0; }
   footer { grid-column: 1 / -1; }
 }
 footer { text-align: center; color: var(--muted); font-size: 13px; }
@@ -170,7 +191,8 @@ footer { text-align: center; color: var(--muted); font-size: 13px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
   .mark { box-shadow: 0 0 0 2px rgba(45,212,191,.55), 0 0 0 8px rgba(45,212,191,.10); }
-  .link, .screen, .social a { transition: none; } .link:hover, .phone:hover .screen, .social a:hover { transform: none; }
+  html { scroll-behavior: auto; }
+  .link, .slide, .social a { transition: none; } .link:hover, .social a:hover { transform: none; }
 }
 </style>
 </head>
@@ -182,66 +204,111 @@ footer { text-align: center; color: var(--muted); font-size: 13px; }
     <div class="mark"><img src="img/isotipo-aguila.svg" alt="Kairos" width="75" height="65"></div>
     <h1>Kairos</h1>
     <p class="sub">Intelligence Agency</p>
-    <p class="promise">Hacemos <span class="grad">webs, soportes NFC para reseñas y WhatsApp con IA</span> para pequeños negocios.</p>
+    <p class="promise">Mira cómo podría quedar <span class="grad">la web de tu negocio</span></p>
     <span class="place"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Pamplona, Navarra</span>
   </section>
 
-  <!-- WhatsApp. El texto tras ?text= es el mensaje que aparece ya escrito. -->
-  <a class="link primary" href="https://wa.me/34641196065?text=Hola%2C%20quer%C3%ADa%20contaros%20lo%20que%20necesita%20mi%20negocio" target="_blank" rel="noopener">
-    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 9.5c.3 1.8 2 3.6 3.8 4.2l1.2-1.1 1.8.8-.3 1.3c-3.4.4-7-3.1-6.8-6.5L10 8l.8 1.8z"/></svg></span>
-    <span class="txt"><b>Cuéntanos qué necesitas</b><small>Te respondemos por WhatsApp</small></span>
+  <a class="link primary" href="#boceto">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="12" rx="2"/><path d="M2.5 8.5h19M12 8.5v12M12 8.5C9 8.500 7 7 7.500 5.200 8.200 3 11.500 4 12 8.500 12.500 4 15.800 3 16.500 5.200 17 7 15 8.500 12 8.500z"/></svg></span>
+    <span class="txt"><b>Quiero mi boceto gratis</b><small>Mira cómo sería tu web</small></span>
     <span class="arrow" aria-hidden="true">→</span>
   </a>
-
-  <nav class="social" aria-label="Redes y contacto">
-    <a href="https://www.instagram.com/kairos.intelligencia/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
-      Instagram
-    </a>
-    <a href="https://www.tiktok.com/@kairos.intelligen" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 3c.3 2.2 1.8 3.8 4 4v3a7.4 7.4 0 0 1-4-1.3V15a6 6 0 1 1-6-6v3.1a3 3 0 1 0 3 2.9V3z"/></svg>
-      TikTok
-    </a>
-    <a href="https://www.facebook.com/profile.php?id=61596117477043" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3A21 21 0 0 0 14.4 4.2c-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg>
-      Facebook
-    </a>
-    <a href="mailto:kairosintelligence04@gmail.com">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg>
-      Correo
-    </a>
-  </nav>
+  <a class="draw" href="#boceto" data-sorteo><b>Sorteo:</b> una sesión de fotos para tu local de Pamplona. Hasta el 6 de enero</a>
   </div>
 
   <div class="main">
-  <section class="group" aria-label="Webs de ejemplo">
-    <p class="label">Webs que puedes tocar</p>
-    <a class="feature" href="vanoluz/" target="_blank" rel="noopener">
-      <video src="img/vanoluz.mp4" poster="img/vanoluz.jpg" width="600" height="698" autoplay muted loop playsinline aria-label="Recorrido por la web de ejemplo Vanoluz: la cámara entra en la casa por la ventana"></video>
-      <span class="cap"><span><b>Vanoluz</b><small>Estudio de arquitectura. Baja y entra en la casa.</small></span><span class="go">Abrir web</span></span>
-    </a>
-    <div class="phones">
-      <a class="phone" href="https://kairosintelligenceai.com/ejemplos/arbolapea/" target="_blank" rel="noopener">
-        <span class="screen"><img src="img/ejemplo-arbolapea.webp" alt="Web de ejemplo de un bar restaurante" width="300" height="1383"></span>
-        Restaurante
+  <!-- 1. Demos: cada una se abre en su página -->
+  <section class="group" aria-labelledby="t-demos">
+    <h2 id="t-demos">¿Qué negocio tienes?</h2>
+    <div class="chips">
+      <button type="button" class="chip" data-i="0" aria-pressed="true">Arquitectura</button>
+      <button type="button" class="chip" data-i="1" aria-pressed="false">Restaurante</button>
+      <button type="button" class="chip" data-i="2" aria-pressed="false">Barbería</button>
+      <button type="button" class="chip" data-i="3" aria-pressed="false">Peluquería</button>
+      <button type="button" class="chip" data-i="4" aria-pressed="false">Uñas</button>
+      <button type="button" class="chip" data-i="5" aria-pressed="false">Taller</button>
+    </div>
+    <div class="rail" tabindex="0" aria-label="Demos de webs">
+      <a class="slide" href="vanoluz/" target="_blank" rel="noopener" data-sector="Arquitectura">
+        <video src="video/vanoluz.mp4" poster="video/vanoluz.jpg" width="488" height="974" muted loop playsinline preload="none" aria-label="Demo de web: arquitectura Vanoluz"></video>
+        <span class="tap">Tócala</span>
+        <b>Vanoluz</b><small>Baja y entra en la casa.</small>
       </a>
-      <a class="phone" href="https://kairosintelligenceai.com/ejemplos/aldaba/" target="_blank" rel="noopener">
-        <span class="screen"><img src="img/ejemplo-aldaba.webp" alt="Web de ejemplo de una empresa de reformas" width="300" height="1383"></span>
-        Reformas
+      <a class="slide" href="demos/arbolapea/" target="_blank" rel="noopener" data-sector="Restaurante">
+        <video src="video/arbolapea.mp4" poster="video/arbolapea.jpg" width="488" height="974" muted loop playsinline preload="none" aria-label="Demo de web: restaurante Arbolapea"></video>
+        <span class="tap">Tócala</span>
+        <b>Arbolapea</b><small>Los platos salen de la sartén.</small>
       </a>
-      <a class="phone" href="https://kairosintelligenceai.com/ejemplos/lauro/" target="_blank" rel="noopener">
-        <span class="screen"><img src="img/ejemplo-lauro.webp" alt="Web de ejemplo de una barbería" width="300" height="1383"></span>
-        Barbería
+      <a class="slide" href="demos/lauro/" target="_blank" rel="noopener" data-sector="Barbería">
+        <video src="video/lauro.mp4" poster="video/lauro.jpg" width="488" height="974" muted loop playsinline preload="none" aria-label="Demo de web: barbería Barbershop Lauro"></video>
+        <span class="tap">Tócala</span>
+        <b>Barbershop Lauro</b><small>Pide cita en un toque.</small>
+      </a>
+      <a class="slide" href="demos/rizoma/" target="_blank" rel="noopener" data-sector="Peluquería">
+        <video src="video/rizoma.mp4" poster="video/rizoma.jpg" width="488" height="974" muted loop playsinline preload="none" aria-label="Demo de web: peluquería Rizoma"></video>
+        <span class="tap">Tócala</span>
+        <b>Rizoma</b><small>Cámbiale el color de pelo.</small>
+      </a>
+      <a class="slide" href="demos/repique/" target="_blank" rel="noopener" data-sector="Uñas">
+        <video src="video/repique.mp4" poster="video/repique.jpg" width="488" height="974" muted loop playsinline preload="none" aria-label="Demo de web: uñas Uñas Repique"></video>
+        <span class="tap">Tócala</span>
+        <b>Uñas Repique</b><small>Elige color, acabado y forma.</small>
+      </a>
+      <a class="slide" href="demos/arandela/" target="_blank" rel="noopener" data-sector="Taller">
+        <video src="video/arandela.mp4" poster="video/arandela.jpg" width="488" height="974" muted loop playsinline preload="none" aria-label="Demo de web: taller Taller Arandela"></video>
+        <span class="tap">Tócala</span>
+        <b>Taller Arandela</b><small>Desmonta la rueda pieza a pieza.</small>
       </a>
     </div>
-    <p class="note">Son demos. Ábrelas: así podría quedar tu web.</p>
+    <div class="two">
+      <a class="btn ghost" id="abrir" href="vanoluz/" target="_blank" rel="noopener">Abrir la demo</a>
+      <a class="btn" id="quiero" href="#boceto">Quiero una así</a>
+    </div>
+    <p class="note">Son demos: así podría quedar tu web.</p>
   </section>
 
-  <!-- Precios de Kairos del 27-12-2026. El de las webs cambia solo el 16 de enero (script del final). -->
-  <nav class="group" aria-label="Qué hacemos">
-    <p class="label">Qué hacemos</p>
+  <!-- 2. Formulario. Los datos van a la hoja de Kairos (DESTINO, en el script del final); nunca a este repositorio. -->
+  <section class="offer" id="boceto" aria-labelledby="t-boceto">
+    <h2 id="t-boceto">Tu boceto, gratis</h2>
+    <p>Déjanos tus datos y te preparamos la portada de tu web. Sin compromiso.</p>
+    <form id="form" novalidate>
+      <label for="f-nombre">Tu nombre</label>
+      <input id="f-nombre" name="nombre" autocomplete="given-name" maxlength="60" required>
+      <label for="f-negocio">Nombre de tu negocio</label>
+      <input id="f-negocio" name="negocio" autocomplete="organization" maxlength="80" required>
+      <label for="f-sector">Tipo de negocio</label>
+      <select id="f-sector" name="sector">
+            <option>Arquitectura</option>
+            <option>Restaurante</option>
+            <option>Barbería</option>
+            <option>Peluquería</option>
+            <option>Uñas</option>
+            <option>Taller</option>
+            <option selected>Otro</option>
+      </select>
+      <label for="f-correo">Correo</label>
+      <input id="f-correo" name="correo" type="email" inputmode="email" autocomplete="email" maxlength="120" required>
+      <label for="f-telefono">Teléfono</label>
+      <input id="f-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required>
+      <p class="hp" aria-hidden="true"><label for="f-web">No rellenes esto</label><input id="f-web" name="web" tabindex="-1" autocomplete="off"></p>
+      <label class="check" data-sorteo><input type="checkbox" name="sorteo" value="si"><span><b>Participo en el sorteo</b> de una pequeña sesión de fotos para mi local de Pamplona. Hasta el 6 de enero. <a href="condiciones.html#sorteo" target="_blank">Bases</a></span></label>
+      <label class="check"><input type="checkbox" name="publicidad" value="si"><span>Quiero recibir ofertas y novedades de Kairos por correo o WhatsApp.</span></label>
+      <button class="btn" type="submit">Quiero mi boceto</button>
+      <p class="status" id="status" role="status"></p>
+      <p class="legal">Kairos usará tus datos para prepararte el boceto y responderte, y para el sorteo si participas. Puedes pedir que los borremos cuando quieras. <a href="condiciones.html" target="_blank">Privacidad</a></p>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden>
+      <h3>Recibido</h3>
+      <p>Te lo confirmamos por correo. Si quieres ir más rápido, cuéntanos por WhatsApp qué te gustaría enseñar.</p>
+      <a class="btn" href="https://wa.me/34641196065?text=Hola%2C%20acabo%20de%20pedir%20mi%20boceto%20en%20la%20web" target="_blank" rel="noopener">Seguir por WhatsApp</a>
+    </div>
+  </section>
 
-    <a class="link" href="https://wa.me/34641196065?text=Hola%2C%20me%20interesa%20una%20web%20para%20mi%20negocio.%20Me%20dedico%20a%3A" target="_blank" rel="noopener">
+  <!-- 3. Precios de Kairos del 27-12-2026. El de las webs cambia solo el 16 de enero (script del final). -->
+  <nav class="group" aria-label="Precios y servicios">
+    <h2>Precios claros</h2>
+
+    <a class="link" href="#boceto">
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg></span>
       <span class="txt"><b>Páginas web</b><small>Para que vean lo que haces y te escriban. Adaptada al móvil y con botón de WhatsApp.</small><span class="price" id="precio-web">Hasta el 15 de enero: 160&nbsp;€<br><i>Desde el 16 de enero: 249&nbsp;€. Más IVA, pago único.</i></span><small id="regalos-web">Hasta el 15 de enero te regalamos un soporte NFC, 3 meses de dominio y 3 de mantenimiento.</small></span>
       <span class="arrow" aria-hidden="true">→</span>
@@ -266,34 +333,42 @@ footer { text-align: center; color: var(--muted); font-size: 13px; }
     </a>
   </nav>
 
-  <nav class="group" aria-label="Más">
-    <p class="label">Más</p>
-
+  <nav class="group" aria-label="Contacto y redes">
+    <h2>¿Prefieres hablar?</h2>
+    <a class="link" href="https://wa.me/34641196065?text=Hola%2C%20quer%C3%ADa%20contaros%20lo%20que%20necesita%20mi%20negocio" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 9.5c.3 1.8 2 3.6 3.8 4.2l1.2-1.1 1.8.8-.3 1.3c-3.4.4-7-3.1-6.8-6.5L10 8l.8 1.8z"/></svg></span>
+      <span class="txt"><b>Escríbenos por WhatsApp</b><small>641 196 065</small></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  <nav class="social" aria-label="Redes y contacto">
+    <a href="https://www.instagram.com/kairos.intelligencia/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+      Instagram
+    </a>
+    <a href="https://www.tiktok.com/@kairos.intelligen" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 3c.3 2.2 1.8 3.8 4 4v3a7.4 7.4 0 0 1-4-1.3V15a6 6 0 1 1-6-6v3.1a3 3 0 1 0 3 2.9V3z"/></svg>
+      TikTok
+    </a>
+    <a href="https://www.facebook.com/profile.php?id=61596117477043" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3A21 21 0 0 0 14.4 4.2c-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg>
+      Facebook
+    </a>
+    <a href="mailto:kairosintelligence04@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg>
+      Correo
+    </a>
+  </nav>
     <a class="link" href="https://kairosintelligenceai.com/" target="_blank" rel="noopener">
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span>
       <span class="txt"><b>Nuestra web</b><small>kairosintelligenceai.com</small></span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
   </nav>
-
   </div>
 
-  <footer>Kairos Intelligence Agency · Pamplona</footer>
+  <footer>Kairos Intelligence Agency · Pamplona · <a href="condiciones.html">Privacidad y bases</a></footer>
 </main>
 
-<script>
-// El 16 de enero de 2027 el precio de las webs pasa a 249 € y se quitan los regalos.
-if (Date.now() >= Date.parse('2027-01-16T00:00:00+01:00')) {
-  document.getElementById('precio-web').innerHTML = 'Desde 249&nbsp;€ <i>+ IVA, pago único</i>';
-  document.getElementById('regalos-web').remove();
-}
-
-// Con "reducir movimiento" activado, el vídeo se queda en la primera imagen.
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const v = document.querySelector('.feature video');
-  v.removeAttribute('autoplay'); v.pause();
-}
-</script>
-
+<script src="enlaces.js"></script>
 </body>
 </html>
