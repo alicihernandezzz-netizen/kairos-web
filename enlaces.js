@@ -1,6 +1,6 @@
 // DESTINO: dirección de la aplicación web de Google que guarda los contactos en la hoja de Kairos.
 // Sin ella el formulario no guarda nada: avisa y ofrece seguir por WhatsApp. No publicar con esto vacío.
-const DESTINO = '';
+const DESTINO = 'https://script.google.com/macros/s/AKfycbzisQQVLZiEUhBsFwkkEbficZUEs53AqHOYKKBuvaccIaD6HEDo8lnQDNYplzdzhl58/exec';
 const FIN_OFERTA = Date.parse('2027-01-16T00:00:00+01:00');
 const $ = (id) => document.getElementById(id);
 
@@ -81,7 +81,7 @@ form.addEventListener('submit', async (e) => {
   boton.textContent = 'Enviando…';
   try {
     if (!DESTINO) throw new Error('Falta DESTINO');
-    const r = await fetch(DESTINO, { method: 'POST', body: datos });
+    const r = await fetch(DESTINO, { method: 'POST', body: datos, credentials: 'omit' });
     if (!(await r.json()).ok) throw new Error('No guardado');
     form.hidden = true;
     $('done').hidden = false;
