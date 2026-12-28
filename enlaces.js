@@ -1,12 +1,10 @@
 // DESTINO: dirección de la aplicación web de Google que guarda los contactos en la hoja de Kairos.
 // Sin ella el formulario no guarda nada: avisa y ofrece seguir por WhatsApp. No publicar con esto vacío.
 const DESTINO = '';
-const FIN_SORTEO = Date.parse('2027-01-07T00:00:00+01:00');
 const FIN_OFERTA = Date.parse('2027-01-16T00:00:00+01:00');
 const $ = (id) => document.getElementById(id);
 
-// Fechas: el sorteo desaparece al acabar el 6 de enero y el precio de las webs cambia el 16.
-if (Date.now() >= FIN_SORTEO) document.querySelectorAll('[data-sorteo]').forEach((e) => e.remove());
+// El 16 de enero cambia el precio de las webs y se quitan los regalos.
 if (Date.now() >= FIN_OFERTA) {
   $('precio-web').innerHTML = 'Desde 249&nbsp;€ <i>+ IVA, pago único</i>';
   $('regalos-web').remove();
@@ -19,6 +17,7 @@ const chips = [...document.querySelectorAll('.chip')];
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let actual = -1;
 let visible = false;
+let tocado = false;
 
 function reproducir() {
   slides.forEach((s, i) => {
@@ -33,6 +32,9 @@ function elegir(i) {
   slides.forEach((s, k) => s.classList.toggle('on', k === i));
   chips.forEach((c, k) => c.setAttribute('aria-pressed', String(k === i)));
   $('abrir').href = slides[i].getAttribute('href');
+  const { sector } = slides[i].dataset;
+  $('quiero').href = 'https://wa.me/34641196065?text=' + encodeURIComponent(`Hola, quiero una web como la demo de ${slides[i].querySelector('b').textContent} (${sector.toLowerCase()})`);
+  if (tocado) $('f-sector').value = sector;
   reproducir();
 }
 function centrado() {
@@ -50,18 +52,17 @@ chips.forEach((c, i) => c.addEventListener('click', () => llevar(i)));
 slides.forEach((s, i) => s.addEventListener('click', (e) => { if (i !== actual) { e.preventDefault(); llevar(i); } }));
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; reproducir(); }, { threshold: 0.1 }).observe(rail);
 elegir(0);
-$('quiero').addEventListener('click', () => { $('f-sector').value = slides[actual].dataset.sector; });
+tocado = true; // Desde aquí, el tipo de negocio elegido pasa también al formulario.
 
 // Formulario
 const form = $('form');
 const aviso = $('status');
 const valido = {
   nombre: (v) => v.length > 1,
-  negocio: (v) => v.length > 1,
   correo: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),
   telefono: (v) => /^\+?\d{9,15}$/.test(v.replace(/[\s().-]/g, '')),
 };
-const falta = { nombre: 'Escribe tu nombre.', negocio: 'Escribe el nombre de tu negocio.', correo: 'Revisa el correo.', telefono: 'Revisa el teléfono.' };
+const falta = { nombre: 'Escribe tu nombre.', correo: 'Revisa el correo.', telefono: 'Revisa el teléfono.' };
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -86,11 +87,11 @@ form.addEventListener('submit', async (e) => {
     $('done').hidden = false;
     $('done').focus();
   } catch {
-    const texto = `Hola, quiero mi boceto gratis. Soy ${datos.get('nombre')}, de ${datos.get('negocio')}`;
+    const texto = `Hola, soy ${datos.get('nombre')} y quiero la guía gratis`;
     aviso.innerHTML = 'No se ha podido enviar. <a target="_blank" rel="noopener">Pídelo por WhatsApp</a>';
     aviso.querySelector('a').href = 'https://wa.me/34641196065?text=' + encodeURIComponent(texto);
   } finally {
     boton.disabled = false;
-    boton.textContent = 'Quiero mi boceto';
+    boton.textContent = 'Enviarme la guía';
   }
 });
