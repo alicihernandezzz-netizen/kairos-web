@@ -51,12 +51,12 @@
     caja.id = 'cookies';
     caja.setAttribute('aria-label', 'Cookies');
     caja.innerHTML = `<style>
-      #cookies{position:fixed;z-index:99;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:460px;margin:auto;padding:16px;border-radius:16px;background:#fff;color:#111;font:400 15px/1.45 system-ui,sans-serif;box-shadow:0 8px 40px rgba(0,0,0,.45)}
-      #cookies p{margin:0 0 12px;color:#111}
-      #cookies a{color:#111;text-decoration:underline}
+      #cookies{position:fixed;z-index:99;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:460px;margin:auto;padding:16px;border-radius:16px;background:#07181a;color:#eafffb;border:1px solid rgba(45,212,191,.45);font:400 15px/1.45 Inter,system-ui,sans-serif;box-shadow:0 8px 40px rgba(0,0,0,.7)}
+      #cookies p{margin:0 0 12px;color:#eafffb}
+      #cookies a{color:#2dd4bf;text-decoration:underline}
       #cookies div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-      #cookies button{min-height:44px;border:1px solid #111;border-radius:10px;background:#fff;color:#111;font:600 15px system-ui,sans-serif;cursor:pointer}
-      #cookies button:focus-visible{outline:3px solid #2f7bff;outline-offset:2px}
+      #cookies button{min-height:44px;border:1px solid #2dd4bf;border-radius:10px;background:#0d2b2c;color:#eafffb;font:600 15px system-ui,sans-serif;cursor:pointer}
+      #cookies button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     </style>
     <p>¿Nos dejas usar cookies de Meta? Sirven para saber si nuestros anuncios funcionan y enseñártelos en Instagram y Facebook. <a href="condiciones.html#cookies-info">Más información</a></p>
     <div><button type="button" data-si="0">Rechazar</button><button type="button" data-si="1">Aceptar</button></div>`;
