@@ -93,6 +93,7 @@ form.addEventListener('submit', async (e) => {
     const r = await fetch(DESTINO, { method: 'POST', body: datos, credentials: 'omit' });
     if (!(await r.json()).ok) throw new Error('No guardado');
     form.hidden = true;
+    document.dispatchEvent(new Event('kairos:lead'));
     $('done').hidden = false;
     $('done').focus();
   } catch {
