@@ -1,7 +1,7 @@
 // Píxel de Meta, solo con permiso de quien visita.
 // Mientras PIXEL esté vacío no se carga nada ni sale el aviso de cookies.
 (() => {
-  const PIXEL = '';
+  const PIXEL = '1558959886072772';
   if (!/^\d+$/.test(PIXEL)) return;
 
   const CLAVE = 'kairos-cookies';
